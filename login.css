@@ -1,0 +1,226 @@
+* {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #7eba27;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .logo {
+      width: 160px;
+      max-width: 60%;
+      margin-bottom: 25px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #000000ff;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 6px;
+      color: #000;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      margin-bottom: 20px;
+      color: #000;
+      background: #fff;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(126, 186, 39, 0.4);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #80bc00;
+      color: #000;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #547707;
+      color: #fff;
+    }
+
+    .footer-text {
+        margin-top: 25px; /* Aumentar el margen para separarlo de la caja */
+        font-size: 0.9rem;
+        color: #000; /* Lo has puesto negro, pero #fff o #eee podría dar mejor contraste con el verde */
+        text-align: center;
+        width: 100%;
+        }
+    
+    /* --- ESTILOS NECESARIOS PARA EL OJO --- */
+        .password-container {
+            position: relative; /* Clave para posicionar el ojo dentro */
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .password-container input {
+            width: 100%;
+            padding-right: 40px; /* Deja espacio a la derecha para que el texto no tape el ojo */
+            margin-bottom: 0; /* El margen lo maneja el contenedor */
+            box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+        }
+
+        /* CORRECCIÓN APLICADA: Forzamos estilos para evitar que herede el fondo verde o ancho total */
+        .toggle-eye {
+            position: absolute !important;
+            right: 10px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            cursor: pointer !important;
+            
+            /* Reseteamos estilos para que no parezca un botón normal */
+            background: transparent !important; 
+            border: none !important;
+            width: auto !important;
+            height: auto !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .toggle-eye:hover { color: #333; }
+
+        /* --- ESTILOS PARA OLVIDASTE CONTRASEÑA --- */
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+            margin-top: -10px; /* Lo subimos un poco para que esté cerca del input */
+        }
+        
+        .forgot-password a {
+            color: #333232;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: #7bb60b; /* Color verde al pasar el mouse */
+            text-decoration: underline;
+        }
+
+        /* --- INICIO: AGREGAR AL FINAL DE LOGIN.CSS --- */
+
+/* Estilos para subtítulos y párrafos en los pasos de recuperación */
+h3 {
+  color: #000; /* Asegura contraste si tu fondo es blanco */
+  margin-bottom: 15px;
+}
+
+p {
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* Caja de Error/Alerta */
+.error {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    width: 100%;
+}
+
+/* Enlaces del pie de página */
+.footer-text {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #000;
+  text-align: center;
+  width: 100%;
+}
+
+.footer-text a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+    color: #7eba27;
+}
+    /* Adaptación para móviles */
+    @media (max-width: 500px) {
+      body {
+        padding: 10px;
+      }
+      .login-container {
+        padding: 25px 20px;
+        border-radius: 18px;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+      input, button {
+        font-size: 0.95rem;
+      }
+      .footer-text {
+        margin-top: 25px; /* Aumentar el margen para separarlo de la caja */
+        font-size: 0.9rem;
+        color: #000; /* Lo has puesto negro, pero #fff o #eee podría dar mejor contraste con el verde */
+        text-align: center;
+        width: 100%;
+        }
+    }
+
+    @media (min-width: 1000px) {
+      .login-container {
+        max-width: 450px;
+      }
+    }

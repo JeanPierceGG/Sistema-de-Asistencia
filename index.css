@@ -1,0 +1,253 @@
+:root {
+    --primary-color: #7eba27; /* Verde Corporativo NEFUSAC */
+    --primary-dark: #547707;  /* Verde oscuro para hover */
+    --delete-color: #d32f2f;  /* Rojo profesional para borrar */
+    --delete-dark: #b71c1c;   /* Rojo oscuro para hover */
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --white: #ffffff;
+}
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; margin: 0;
+      background: #7eba27;
+      color: #fff;
+    }
+
+    .logo {
+        width: 80%;
+        margin-bottom: 2%;
+    }
+
+    .container, .type-screen {
+      text-align: center;
+      width: 90%; max-width: 400px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+    .hidden { display: none; }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    h2 {
+            color: #fff; /* Cambio a blanco para mejor contraste sobre el fondo verde/transparente */
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    .datetime { text-align: center; margin-bottom: 20px; }
+
+    .clock {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #000;
+      margin-top: 20px;
+      letter-spacing: 0px;
+    }
+
+    .date {
+      font-size: 1rem;
+      color:  #000000;
+      margin-bottom: 25px;
+      text-transform: capitalize;
+    }
+
+   /* Pantalla del DNI (MODERNIZADA para tu HTML) */
+.input-container {
+    position: relative; /* Para posicionar el botón X */
+    background-color: #f8f9fa; /* Fondo claro */
+    border-radius: 20px; /* Bordes muy redondeados */
+    margin-bottom: 35px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Sombra interna para efecto hundido */
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.05); 
+}
+
+.input-container input {
+    width: 100%;
+    height: 100%;
+    background: transparent; /* Transparente para ver el fondo del container */
+    border: none;
+    outline: none;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0px;
+    color: var(--primary-dark);
+    text-align: center;
+    padding: 0 40px; /* Espacio a los lados */
+}
+
+/* Botón de borrar (X) flotante */
+.clear-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #ccc;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+.clear-btn:hover {
+    color: var(--delete-color);
+}
+
+    .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.keypad-btn {
+    background-color: var(--white);
+    border: 2px solid #e0e0e0;
+    border-radius: 15%; /* Más porcentaje es Botones redondos */
+    height: 80px;
+    width: 100px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* Centrar contenido (números o iconos) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto; /* Centrar en la celda del grid */
+}
+
+.keypad-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+}
+.keypad-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* --- ESTILOS ESPECÍFICOS PARA LOS NUEVOS BOTONES --- */
+
+/* Estilos para los iconos SVG dentro de los botones */
+.keypad-btn svg {
+    width: 32px; /* Tamaño del icono */
+    height: 32px;
+    fill: currentColor; /* El icono toma el color del texto del botón */
+}
+
+/* Botón Borrar (Rojo) - Clase 'delete' */
+.keypad-btn.delete {
+    background-color: var(--delete-color);
+    color: white;
+    border: none;
+}
+.keypad-btn.delete:hover {
+    background-color: var(--delete-dark);
+}
+
+/* Botón Confirmar (Verde NEFUSAC) - Clase 'check-btn' */
+.keypad-btn.check-btn {
+    background-color: var(--primary-color); /* Usando el verde exacto */
+    color: white;
+    border: none;
+}
+.keypad-btn.check-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Cero centrado */
+.keypad-btn.zero {
+    grid-column: 2;
+}
+    .button-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        .type-btn {
+            padding: 20px; 
+            font-size: 1rem;
+            border: none; border-radius: 15px;
+            cursor: pointer; transition: 0.3s;
+            color: #fff; font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .ingreso { background: #EAB543; } /* Amarillo mostaza */
+        .salida { background: #e74c3c; }  /* Rojo */
+        .ingreso-ref { background: #34495e; } /* Azul oscuro */
+        .salida-ref { background: #8e44ad; }  /* Morado */
+
+        .type-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .type-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Iconos en botones de tipo */
+        .type-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+    #toast {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      color: white; padding: 12px 25px;
+      border-radius: 10px; opacity: 0;
+      transition: opacity 0.4s, bottom 0.4s;
+      z-index: 1000; text-align: center;
+    }
+    #toast.show { opacity: 1; bottom: 50px; }
+    #toast.error { background: #c0392b; }
+
+    #saludo { 
+            font-size: 1.4rem; 
+            margin-bottom: 20px; 
+            color: #fff; /* Asegura contraste blanco */
+            font-weight: 700;
+            text-transform: capitalize; /* Capitaliza nombres automáticamente */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    @media (max-width: 500px) {
+      .keypad button { padding: 14px; }
+      h1 { font-size: 1.6rem; }
+      /* Ajustamos los botones del teclado */
+      .keypad {
+          gap: 10px; /* Menos espacio entre botones */
+      }
+
+      .keypad-btn {
+          width: 100%;  /* Más pequeños */
+          height: 100%;
+          font-size: 1.4rem;
+      }
+
+      /* Ajustamos los íconos dentro de los botones */
+      .keypad-btn svg {
+          width: 24px;
+          height: 24px;
+      }
+    }
+
+    footer {
+      font-size: 0.8rem;
+      color: #222;
+      margin-top: 30px;
+    }
